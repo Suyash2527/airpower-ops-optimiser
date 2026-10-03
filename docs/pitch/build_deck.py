@@ -170,7 +170,7 @@ def set_title(slide, text, size=None):
         r_all[0].find(qn("a:rPr")).set("sz", str(int(size * 100)))
 
 
-def oval_team(slide, text="CodeVerse"):
+def oval_team(slide, text="CodeVerse9"):
     for s in slide.shapes:
         if s.name.startswith("Oval"):
             s.text_frame.paragraphs[0].runs[0].text = text
@@ -203,13 +203,15 @@ items = [
     ("Theme- ", "Transportation & Logistics"),
     ("PS Category- ", "Software"),
     ("Team ID- ", "133847"),
-    ("Team Name (Registered on portal)- ", "CodeVerse"),
+    ("Team Name (Registered on portal)- ", "CodeVerse9"),
+    ("Team Leader- ", "Suyash Makrand Chaudhari"),
+    ("College- ", "Mumbai Education Trust’s Institute of Engineering, Bhujbal Knowledge City, Adgaon, Nashik 422003"),
     ("GitHub- ", "Suyash2527/airpower-ops-optimiser"),
 ]
 tf = box1.text_frame
 for i, (lab, val) in enumerate(items):
-    para(tf, i == 0, [(lab, {"bold": True, "size": 17}), (val, {"bold": True, "size": 17, "color": BLUE})],
-         bullet="•", indent=0.3, after=5, line=1.1)
+    para(tf, i == 0, [(lab, {"bold": True, "size": 15}), (val, {"bold": True, "size": 15, "color": BLUE})],
+         bullet="•", indent=0.3, after=4, line=1.05)
 box1.top = Inches(2.1)
 box1.width = Inches(6.7)
 
