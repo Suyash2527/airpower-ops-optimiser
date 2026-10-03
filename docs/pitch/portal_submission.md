@@ -10,8 +10,7 @@ AirPower: Explainable AI Decision Support for Planning and Retasking Air Operati
 Upload `docs/pitch/AirPower-SIH2026-Idea-Presentation.pdf` (about 0.7 MB, limit 10 MB).
 
 ## Technology Bucket
-Software (theme: Transportation & Logistics). If the dropdown has no "Software" entry, pick the
-closest of Artificial Intelligence / Smart Automation.
+AI/ML, Cloud Computing, Blockchain
 
 ## YouTube Link (optional)
 https://youtu.be/j8bn9qkBPLQ
