@@ -148,7 +148,7 @@ def qr(slide, url, x, y, size):
     buf = io.BytesIO()
     img.save(buf, format="PNG")
     buf.seek(0)
-    slide.shapes.add_picture(buf, Inches(x), Inches(y), Inches(size), Inches(size))
+    return slide.shapes.add_picture(buf, Inches(x), Inches(y), Inches(size), Inches(size))
 
 
 def drop(slide, name):
@@ -407,8 +407,9 @@ box(s6, 9.15, 1.7, 3.8, 2.95, fill="FFFFFF", line=EDGE)
 tbox(s6, 9.15, 1.76, 3.8, 0.3, [[("TRY IT · CHECK THE CODE", {"bold": True, "size": 10.5, "color": BLUE})]], align=PP_ALIGN.CENTER, after=0)
 for qx, url, head, shown in ((9.3, LIVE, "Live app", "airpower-ops-optimiser.vercel.app"),
                              (11.1, REPO, "Source code", "github.com/Suyash2527/airpower-ops-optimiser")):
-    qr(s6, url, qx, 2.15, 1.55)
-    tbox(s6, qx - 0.1, 3.75, 1.75, 0.85, [[(head, {"bold": True, "size": 10})], [(shown, {"size": 7.5, "color": SKY})]], align=PP_ALIGN.CENTER, after=0)
+    qr(s6, url, qx, 2.15, 1.55).click_action.hyperlink.address = url
+    box_ = tbox(s6, qx - 0.1, 3.75, 1.75, 0.85, [[(head, {"bold": True, "size": 10})], [(shown, {"size": 7.5, "color": SKY})]], align=PP_ALIGN.CENTER, after=0)
+    box_.text_frame.paragraphs[1].runs[0].hyperlink.address = url
 tbox(s6, 0.35, 5.42, 12.6, 0.28, [[("Data used in the prototype (transparency)", {"bold": True, "size": 12, "color": BLUE})]], after=0)
 box(s6, 0.35, 5.72, 12.6, 1.12, fill=TINT, line=None, shape=MSO_SHAPE.RECTANGLE)
 tbox(s6, 0.45, 5.76, 12.4, 1.06, [
