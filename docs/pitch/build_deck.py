@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent / "AirPower-SIH2026-Idea-Presentation.pptx"
 IMG = Path(sys.argv[2])
 REPO = "https://github.com/Suyash2527/airpower-ops-optimiser"
+LIVE = "https://airpower-ops-optimiser.vercel.app/"
 TESTS = 385  # backend pytest result at build time (pytest -q: 385 passed)
 
 # ------------------------------------------------------------------ benchmark numbers (from the CSV)
@@ -403,9 +404,11 @@ for y, (head, items) in zip((1.68, 2.78, 3.98), refs, strict=True):
     tbox(s6, 0.35, y, 8.5, 0.28, [[(head, {"bold": True, "size": 11.5, "color": BLUE})]], after=0)
     tbox(s6, 0.35, y + 0.3, 8.5, 1.2, [[(it, {"size": 10})] for it in items], bullet="•", after=2)
 box(s6, 9.15, 1.7, 3.8, 2.95, fill="FFFFFF", line=EDGE)
-tbox(s6, 9.15, 1.76, 3.8, 0.3, [[("SEE THE CODE · CHECK THE NUMBERS", {"bold": True, "size": 10.5, "color": BLUE})]], align=PP_ALIGN.CENTER, after=0)
-qr(s6, REPO, 10.05, 2.12, 2.0)
-tbox(s6, 9.2, 4.14, 3.7, 0.5, [[("Source code", {"bold": True, "size": 10})], [("github.com/Suyash2527/airpower-ops-optimiser", {"size": 8.5, "color": SKY})]], align=PP_ALIGN.CENTER, after=0)
+tbox(s6, 9.15, 1.76, 3.8, 0.3, [[("TRY IT · CHECK THE CODE", {"bold": True, "size": 10.5, "color": BLUE})]], align=PP_ALIGN.CENTER, after=0)
+for qx, url, head, shown in ((9.3, LIVE, "Live app", "airpower-ops-optimiser.vercel.app"),
+                             (11.1, REPO, "Source code", "github.com/Suyash2527/airpower-ops-optimiser")):
+    qr(s6, url, qx, 2.15, 1.55)
+    tbox(s6, qx - 0.1, 3.75, 1.75, 0.85, [[(head, {"bold": True, "size": 10})], [(shown, {"size": 7.5, "color": SKY})]], align=PP_ALIGN.CENTER, after=0)
 tbox(s6, 0.35, 5.42, 12.6, 0.28, [[("Data used in the prototype (transparency)", {"bold": True, "size": 12, "color": BLUE})]], after=0)
 box(s6, 0.35, 5.72, 12.6, 1.12, fill=TINT, line=None, shape=MSO_SHAPE.RECTANGLE)
 tbox(s6, 0.45, 5.76, 12.4, 1.06, [
